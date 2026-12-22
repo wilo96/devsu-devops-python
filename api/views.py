@@ -2,6 +2,7 @@ from rest_framework import viewsets, status
 from rest_framework.response import Response
 from .serializers import UserSerializer
 from .models import User
+from django.http import JsonResponse
 
 class UserViewSet(viewsets.ModelViewSet):
     serializer_class = UserSerializer
@@ -26,3 +27,6 @@ class UserViewSet(viewsets.ModelViewSet):
         serializer.save()
 
         return Response(serializer.data, status=201)
+    
+def health(request):
+    return JsonResponse({'status': 'ok'})
