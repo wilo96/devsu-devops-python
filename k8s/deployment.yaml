@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devsu-python
+  namespace: devsu
+  labels:
+    app: devsu-python
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devsu-python
+  template:
+    metadata:
+      labels:
+        app: devsu-python
+    spec:
+      containers:
+        - name: devsu-python
+          image: ghcr.io/wilo96/devsu-devops-python:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: devsu-python-config
+            - secretRef:
+                name: devsu-python-secret
+          readinessProbe:
+            httpGet:
+              path: /api/health/
+              port: 8000
+              httpHeaders:
+                - name: Host
+                  value: localhost
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health/
+              port: 8000
+              httpHeaders:
+                - name: Host
+                  value: localhost
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

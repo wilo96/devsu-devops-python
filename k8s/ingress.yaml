@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devsu-python
+  namespace: devsu
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: users.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: devsu-python
+                port:
+                  number: 80
