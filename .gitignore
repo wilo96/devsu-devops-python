@@ -6,6 +6,7 @@ __pycache__/
 db.sqlite3
 .env
 .venv/
-.DS_Store.coverage
+.DS_Store
+.coverage
 coverage.xml
 htmlcov/
